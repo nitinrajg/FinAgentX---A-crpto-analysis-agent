@@ -6,16 +6,34 @@ Built with LangGraph's parallel fan-out architecture — the same pattern used b
 
 ## Architecture
 
-```
-User Input (Ticker)
-       ↓
-  Orchestrator
- /   |   |   |   \
-Price Sentiment OnChain Macro Risk   ← All 5 run IN PARALLEL
- \   |   |   |   /
-    Synthesis Agent
-       ↓
-  BUY / HOLD / SELL + Confidence + Reasoning
+```mermaid
+graph TD
+    User([User Input: Ticker]) --> Orchestrator[Orchestrator Node]
+    
+    subgraph Parallel_Analysis [Parallel Multi-Agent Analysis]
+        direction LR
+        Orchestrator --> Price[Price Agent]
+        Orchestrator --> Sentiment[Sentiment Agent]
+        Orchestrator --> OnChain[On-Chain Agent]
+        Orchestrator --> Macro[Macro Agent]
+        Orchestrator --> Risk[Risk Agent]
+    end
+
+    Price --> Synthesis[Synthesis Agent]
+    Sentiment --> Synthesis
+    OnChain --> Synthesis
+    Macro --> Synthesis
+    Risk --> Synthesis
+
+    Synthesis --> Verdict{Final Verdict}
+    Verdict --> Buy[BUY]
+    Verdict --> Hold[HOLD]
+    Verdict --> Sell[SELL]
+    
+    style Parallel_Analysis fill:#1e293b,stroke:#334155,color:#f8fafc
+    style User fill:#3b82f6,color:#fff
+    style Synthesis fill:#8b5cf6,color:#fff
+    style Verdict fill:#f59e0b,color:#fff
 ```
 
 | Agent | Data Source | What It Analyzes |
