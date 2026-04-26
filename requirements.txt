@@ -1,0 +1,13 @@
+langgraph>=0.3.0
+langchain-groq
+langchain-core
+yfinance
+newsapi-python
+pycoingecko
+fredapi
+streamlit
+python-dotenv
+pandas
+numpy
+requests
+plotly
